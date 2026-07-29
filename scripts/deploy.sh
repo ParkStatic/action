@@ -55,13 +55,14 @@ echo "DEPLOY_URL: $DEPLOY_URL"
 # 2 failed on the WordPress side; the message body carries the details.
 #
 # GitHub already masks registered secrets in logs, but `set -x` (debug mode)
-# would otherwise echo the expanded Authorization header. Suspend xtrace for
-# just this call and restore it afterwards so the token never reaches stdout.
+# would otherwise echo the expanded X-Parkstatic-Token header. Suspend xtrace
+# for just this call and restore it afterwards so the token never reaches
+# stdout.
 parkstatic_xtrace=0
 case $- in *x*) parkstatic_xtrace=1 ;; esac
 set +x
 http_post "$DEPLOY_URL" \
-  -H "Authorization: Bearer $PARKSTATIC_SECRET" \
+  -H "X-Parkstatic-Token: $PARKSTATIC_SECRET" \
   -H "Content-Type: application/zip" \
   -H "X-Parkstatic-Sha: ${GH_SHA}" \
   -H "X-Parkstatic-Ref: ${GH_REF}" \

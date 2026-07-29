@@ -21,7 +21,9 @@
 //                       and local-fallback plans are skipped entirely (dry runs,
 //                       air-gapped builds, the framework-compatibility tests)
 //   PLAN_URL            optional, plan endpoint; empty disables the remote call
-//   PARKSTATIC_SECRET   optional, bearer token for the plan endpoint
+//   PARKSTATIC_SECRET   optional, instance secret sent on X-Parkstatic-Token
+//                       (the Cloudflare Worker forwards it to the edge function
+//                       and injects the Supabase service JWT on Authorization)
 //   PRERENDER_INPUT     optional, the action's `prerender` input ("true"/"false")
 //   DEBUG               optional, "true" enables verbose logging
 
@@ -203,7 +205,7 @@ async function fetchRemotePlan(pkg) {
             signal: controller.signal,
             headers: {
                 "Content-Type": "application/json",
-                "Authorization": `Bearer ${token}`,
+                "X-Parkstatic-Token": token,
                 "User-Agent": "ParkStatic-Plan/1.0",
             },
             body: JSON.stringify({ packageJson: pkg, lockfiles: listLockfiles() }),

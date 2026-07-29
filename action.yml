@@ -71,13 +71,13 @@ inputs:
     required: false
     default: ""
   plan-url:
-    description: Parkstatic plan endpoint (Supabase Edge Function). The action sends a fingerprint of the repo (package.json + lockfile names) and receives a declarative build plan. If unreachable, the action falls back to local detection.
+    description: Parkstatic plan endpoint. Proxied through Cloudflare (plan.parkstatic.site), which injects the Supabase service token and applies edge rate limiting / bot filtering. The action sends a fingerprint of the repo (package.json + lockfile names) and receives a declarative build plan. If unreachable, the action falls back to local detection.
     required: false
-    default: "https://jbunbxkodmsysnfptqoj.supabase.co/functions/v1/plan"
+    default: "https://plan.parkstatic.site"
   deploy-url:
-    description: Parkstatic deploy endpoint (Supabase Edge Function). The action uploads dist.zip to this URL; the function parks the artifact in private storage and calls your WordPress site to pull it.
+    description: Parkstatic deploy endpoint. Proxied through Cloudflare (deploy.parkstatic.site), which injects the Supabase service token and applies edge rate limiting / bot filtering. The action uploads dist.zip to this URL; the function parks the artifact in private storage and calls your WordPress site to pull it.
     required: false
-    default: "https://jbunbxkodmsysnfptqoj.supabase.co/functions/v1/deploy"
+    default: "https://deploy.parkstatic.site"
   plan-file:
     description: |
       Path to a local JSON build plan. When set, the action reads the plan from
