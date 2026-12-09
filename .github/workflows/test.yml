@@ -16,11 +16,15 @@ permissions:
 
 jobs:
   fixtures:
-    name: ${{ matrix.fixture }}
-    runs-on: ubuntu-latest
+    name: ${{ matrix.fixture }} (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
     strategy:
       fail-fast: false
       matrix:
+        # ubuntu-latest moved to 26.04; keep 24.04 covered for users who pin it.
+        os:
+          - ubuntu-24.04
+          - ubuntu-26.04
         fixture:
           - vite-react-spa
           - vite-vue-spa
